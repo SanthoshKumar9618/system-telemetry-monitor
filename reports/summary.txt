@@ -1,0 +1,15 @@
+Samples: 15  (2026-12-11 09:50:01 -> 2026-12-11 09:50:50)
+
+metric                 mean      p95      max  spikes
+cpu_percent            68.7    100.0    100.0       1
+mem_percent            86.7     97.1     98.7       0
+disk_write_mb_s        10.0     43.1    117.7       1
+net_recv_kb_s          16.8     62.7     71.7       1
+
+CPU spikes and the busiest process at that moment:
+  09:50:22  cpu= 97.8%  claude.exe (43.6%)
+
+Processes most often behind CPU spikes:
+  claude.exe: 1
+
+Battery drain: 0.0% over 0.01 h (0.0%/h)
