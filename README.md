@@ -18,7 +18,7 @@ Works on Windows, Linux and macOS.
 
 ## Example finding (my laptop)
 
-<what you did, e.g. opened 20 Chrome tabs> caused CPU spikes up to <X>%, traced to <process name>. Battery drained <Y>%/hour on battery power.
+A 30-second recording (2 s interval) on a busy Windows laptop averaged 68.7% CPU and 86.7% memory (peak 98.7%). The analyzer flagged a CPU spike to 97.8%, traced to `claude.exe`, a disk-write burst of 117.7 MB/s, and a network-in peak of 71.7 KB/s. See [reports/summary.txt](reports/summary.txt) for the full output.
 
 ## How spike detection works
 
