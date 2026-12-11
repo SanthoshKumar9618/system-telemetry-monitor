@@ -1,0 +1,62 @@
+Samples: 900  (2026-12-11 10:06:34 -> 2026-12-11 10:55:19)
+
+metric                 mean      p95      max  spikes
+cpu_percent            30.7     62.5     98.6      44
+mem_percent            88.2     90.9     96.8      37
+disk_write_mb_s         2.9     10.0    203.9      53
+net_recv_kb_s          62.9    129.0   8394.1      27
+
+CPU spikes and the busiest process at that moment:
+  10:06:44  cpu= 55.7%  MemCompression (80.1%)
+  10:07:19  cpu= 89.2%  MemCompression (138.0%)
+  10:10:48  cpu= 35.7%  vmmemWSL (114.0%)
+  10:12:32  cpu= 49.0%  svchost.exe (38.0%)
+  10:12:36  cpu= 71.7%  avp.exe (70.1%)
+  10:12:40  cpu= 70.6%  avp.exe (117.6%)
+  10:14:17  cpu= 62.9%  chrome.exe (89.6%)
+  10:14:28  cpu= 66.7%  chrome.exe (122.2%)
+  10:16:47  cpu= 45.7%  vmmemWSL (115.4%)
+  10:17:38  cpu= 58.9%  avp.exe (100.7%)
+  10:19:07  cpu= 39.5%  vmmemWSL (67.9%)
+  10:19:48  cpu= 56.6%  vmmemWSL (115.6%)
+  10:19:54  cpu= 58.7%  chrome.exe (77.8%)
+  10:19:58  cpu= 85.9%  avp.exe (180.3%)
+  10:22:23  cpu= 57.5%  MemCompression (70.8%)
+  10:22:26  cpu= 63.1%  avp.exe (140.2%)
+  10:24:08  cpu= 49.7%  vmmemWSL (81.5%)
+  10:25:08  cpu= 40.3%  vmmemWSL (69.5%)
+  10:26:28  cpu= 41.3%  vmmemWSL (63.5%)
+  10:27:38  cpu= 41.5%  vmmemWSL (65.7%)
+  10:27:41  cpu= 50.3%  svchost.exe (77.7%)
+  10:29:39  cpu= 39.6%  vmmemWSL (93.0%)
+  10:30:08  cpu= 44.2%  vmmemWSL (65.8%)
+  10:30:49  cpu= 80.8%  vmmemWSL (78.9%)
+  10:32:22  cpu= 86.8%  MemCompression (169.0%)
+  10:32:25  cpu= 90.4%  MemCompression (282.1%)
+  10:35:08  cpu= 32.7%  vmmemWSL (76.2%)
+  10:36:49  cpu= 33.8%  vmmemWSL (88.8%)
+  10:36:52  cpu= 36.9%  python.exe (36.5%)
+  10:36:55  cpu= 41.6%  MemCompression (153.5%)
+  10:38:09  cpu= 62.4%  chrome.exe (92.2%)
+  10:42:15  cpu= 39.7%  msedgewebview2.exe (116.1%)
+  10:42:22  cpu= 40.0%  MemCompression (133.8%)
+  10:43:08  cpu= 66.1%  claude.exe (91.0%)
+  10:43:11  cpu= 65.6%  MemCompression (134.2%)
+  10:43:14  cpu= 75.4%  chrome.exe (96.8%)
+  10:43:18  cpu= 85.1%  claude.exe (148.9%)
+  10:46:49  cpu= 62.5%  vmmemWSL (82.0%)
+  10:49:49  cpu= 38.2%  vmmemWSL (82.8%)
+  10:51:19  cpu= 48.6%  vmmemWSL (88.2%)
+  10:52:10  cpu= 45.8%  vmmemWSL (83.9%)
+  10:52:13  cpu= 61.6%  avp.exe (122.8%)
+  10:52:15  cpu= 67.7%  msedgewebview2.exe (109.5%)
+  10:54:04  cpu= 57.1%  MemCompression (157.5%)
+
+Processes most often behind CPU spikes:
+  vmmemWSL: 17
+  MemCompression: 9
+  avp.exe: 6
+  chrome.exe: 5
+  svchost.exe: 2
+
+Battery drain: 32.0% over 0.81 h (39.4%/h)
