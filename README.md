@@ -18,7 +18,16 @@ Works on Windows, Linux and macOS.
 
 ## Example finding (my laptop)
 
-A 30-second recording (2 s interval) on a busy Windows laptop averaged 68.7% CPU and 86.7% memory (peak 98.7%). The analyzer flagged a CPU spike to 97.8%, traced to `claude.exe`, a disk-write burst of 117.7 MB/s, and a network-in peak of 71.7 KB/s. See [reports/summary.txt](reports/summary.txt) for the full output.
+I recorded 150 samples (2 s interval, about 7 minutes) on a Windows laptop while a script created load at known times. Every planned load phase showed up as a detected spike:
+
+| Time | Load I created | What the analyzer found |
+| --- | --- | --- |
+| 09:55:51 | All cores busy for 30 s | CPU spike to 100%, traced to `python.exe` |
+| 09:57:02 | 1.5 GB written to disk | Disk-write spike to 500.6 MB/s |
+| 09:57:45 | 1.5 GB of memory held for 25 s | Memory spike to 99.6%; Windows `MemCompression` behind the CPU spikes at that moment, then memory fell to 76% as Windows compressed and trimmed pages |
+| 09:58:41 | All cores busy for 20 s | CPU spikes to 99–100%, traced to `python.exe` |
+
+The analyzer also caught load I did not create: a 2.9 MB/s network burst around 09:59:30 and WSL's `vmmemWSL` behind 4 of the 11 CPU spikes. Over the whole run CPU averaged 37% and memory 88%. The laptop stayed plugged in, so battery drain was 0%/h. See [reports/summary.txt](reports/summary.txt) for the full output.
 
 ## How spike detection works
 

@@ -1,15 +1,28 @@
-Samples: 15  (2026-12-11 09:50:01 -> 2026-12-11 09:50:50)
+Samples: 150  (2026-12-11 09:55:14 -> 2026-12-11 10:02:29)
 
 metric                 mean      p95      max  spikes
-cpu_percent            68.7    100.0    100.0       1
-mem_percent            86.7     97.1     98.7       0
-disk_write_mb_s        10.0     43.1    117.7       1
-net_recv_kb_s          16.8     62.7     71.7       1
+cpu_percent            37.0    100.0    100.0      11
+mem_percent            88.1     91.8     99.6       9
+disk_write_mb_s         7.4     14.9    500.6      12
+net_recv_kb_s          50.4     95.4   2904.1       9
 
 CPU spikes and the busiest process at that moment:
-  09:50:22  cpu= 97.8%  claude.exe (43.6%)
+  09:55:47  cpu= 68.2%  vmmemWSL (77.3%)
+  09:55:50  cpu= 75.0%  MemCompression (220.4%)
+  09:55:59  cpu=100.0%  python.exe (90.4%)
+  09:57:46  cpu= 42.7%  vmmemWSL (62.0%)
+  09:57:49  cpu= 49.9%  MemCompression (262.0%)
+  09:57:52  cpu= 60.2%  vmmemWSL (82.0%)
+  09:58:44  cpu= 99.1%  python.exe (29.3%)
+  09:58:48  cpu=100.0%  python.exe (87.3%)
+  10:01:37  cpu= 40.5%  vmmemWSL (66.1%)
+  10:01:46  cpu= 65.2%  claude.exe (90.3%)
+  10:01:49  cpu= 93.7%  MemCompression (211.8%)
 
 Processes most often behind CPU spikes:
+  vmmemWSL: 4
+  MemCompression: 3
+  python.exe: 3
   claude.exe: 1
 
-Battery drain: 0.0% over 0.01 h (0.0%/h)
+Battery drain: 0.0% over 0.12 h (0.0%/h)
