@@ -3,8 +3,8 @@ Samples: 150  (2026-12-11 09:55:14 -> 2026-12-11 10:02:29)
 metric                 mean      p95      max  spikes
 cpu_percent            37.0    100.0    100.0      11
 mem_percent            88.1     91.8     99.6       9
-disk_write_mb_s         7.4     14.9    500.6      12
-net_recv_kb_s          50.4     95.4   2904.1       9
+disk_write_mb_s         5.0     10.9    333.7      13
+net_recv_kb_s          29.7     81.8   1452.0       6
 
 CPU spikes and the busiest process at that moment:
   09:55:47  cpu= 68.2%  vmmemWSL (77.3%)

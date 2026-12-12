@@ -35,9 +35,11 @@ def top_process():
     return best_name, round(best_cpu, 1)
 
 
-def sample(prev_disk, prev_net, interval):
+def sample(prev_disk, prev_net, prev_t):
     disk = psutil.disk_io_counters()
     net = psutil.net_io_counters()
+    now = time.monotonic()
+    elapsed = max(now - prev_t, 1e-6)  # real time between counter reads, not the nominal interval
     mem = psutil.virtual_memory()
     freq = psutil.cpu_freq()
     battery = psutil.sensors_battery() if hasattr(psutil, "sensors_battery") else None
@@ -46,7 +48,7 @@ def sample(prev_disk, prev_net, interval):
     def rate(cur, prev, attr, scale):
         if cur is None or prev is None:
             return 0.0
-        return round((getattr(cur, attr) - getattr(prev, attr)) / interval / scale, 2)
+        return round((getattr(cur, attr) - getattr(prev, attr)) / elapsed / scale, 2)
 
     row = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
@@ -65,7 +67,7 @@ def sample(prev_disk, prev_net, interval):
         "top_process": name,
         "top_process_cpu": pcpu,
     }
-    return row, disk, net
+    return row, disk, net, now
 
 
 def main():
@@ -79,14 +81,17 @@ def main():
     psutil.cpu_percent(None)  # prime the counters
     top_process()
     prev_disk, prev_net = psutil.disk_io_counters(), psutil.net_io_counters()
+    prev_t = time.monotonic()
 
     n = int(args.duration / args.interval)
+    next_t = prev_t
     with open(args.out, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         for i in range(n):
-            time.sleep(args.interval)
-            row, prev_disk, prev_net = sample(prev_disk, prev_net, args.interval)
+            next_t += args.interval  # fixed schedule, so sampling work doesn't stretch the interval
+            time.sleep(max(0.0, next_t - time.monotonic()))
+            row, prev_disk, prev_net, prev_t = sample(prev_disk, prev_net, prev_t)
             writer.writerow(row)
             f.flush()
             print(f"[{i + 1}/{n}] cpu={row['cpu_percent']}% mem={row['mem_percent']}% "
